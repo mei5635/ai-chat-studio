@@ -3,7 +3,7 @@ type AvatarPerson = { id: string; name: string; emoji: string; color: string };
 type HairStyle = 'long' | 'bob' | 'short' | 'bun' | 'curly' | 'spiky' | 'tails';
 type Face = { hair: HairStyle; hairColor: string; shirt: string; skin: string; glasses?: boolean; beard?: boolean };
 
-const INK = '#22354A', BRAND = '#007A85', SOFT = '#BDEBE8', SUN = '#FFDB4D', SKY = '#A8E1EF', PINK = '#FFC7D6', CORAL = '#FF7D78', PAPER = '#FFFFFF';
+const INK = '#22354A', BRAND = '#007A85', SOFT = '#BDEBE8', SUN = '#FFDB4D', SKY = '#A8E1EF', CORAL = '#FF7D78', PAPER = '#FFFFFF';
 const FAIR = '#FFD9BF', WARM = '#F3BD97';
 const BLACK = '#2B2A33', BROWN = '#6B4030', RED = '#B4532F';
 
@@ -89,20 +89,20 @@ export function ProjectAvatar({ people, group }: { people: AvatarPerson[]; group
 /** 首頁主視覺：兩個朋友在海邊聊天。上緣的波浪接首頁的粉色塊，下緣接白底。 */
 export function HeroArt() {
   return <svg className="hero-art" viewBox="0 0 390 236" preserveAspectRatio="xMidYMax slice" role="img" aria-label="兩個朋友在海邊聊天的插圖">
-    <rect width="390" height="236" fill={SKY} />
-    <path className="edge" fill={PINK} d="M0 0h390v14c-48 22-98 22-150 6S96-2 0 26z" />
-    <circle cx="195" cy="142" r="48" fill={SUN} />
+    <rect width="390" height="236" fill="var(--sky)" />
+    <path className="edge" fill="var(--pink)" d="M0 0h390v14c-48 22-98 22-150 6S96-2 0 26z" />
+    <circle cx="195" cy="142" r="48" fill="var(--sun)" />
     <path fill={PAPER} d="M334 128a9 9 0 0 1 9-9 13 13 0 0 1 25-1 10 10 0 0 1 10 10z" />
-    <path fill="#45B3C6" d="M0 146c33-9 65-9 98 0s65 9 97 0 65-9 98 0 65 9 97 0v90H0z" />
-    <path fill={BRAND} d="M0 176c33-9 65-9 98 0s65 9 97 0 65-9 98 0 65 9 97 0v60H0z" />
-    <g fill={CORAL}><path d="M176 172c6-14 26-16 38-3 5-1 9-5 11-9 3 6 2 12-1 16 3 3 4 8 2 12-4-3-8-5-12-5-13 8-32 5-38-11z" /></g><circle cx="188" cy="171" r="1.8" fill={INK} />
-    <g transform="translate(26 102) scale(2.75)"><Bust face={CAST.mei.face} /></g>
-    <g transform="translate(232 102) scale(2.75)"><Bust face={CAST.kai.face} /></g>
+    <path fill="var(--sea)" d="M0 146c33-9 65-9 98 0s65 9 97 0 65-9 98 0 65 9 97 0v90H0z" />
+    <path fill="var(--sea-deep)" d="M0 176c33-9 65-9 98 0s65 9 97 0 65-9 98 0 65 9 97 0v60H0z" />
+    <g fill="var(--coral)"><path d="M176 172c6-14 26-16 38-3 5-1 9-5 11-9 3 6 2 12-1 16 3 3 4 8 2 12-4-3-8-5-12-5-13 8-32 5-38-11z" /></g><circle cx="188" cy="171" r="1.8" fill={INK} />
+    <g transform="translate(26 102) scale(2.75)"><Bust face={{ ...CAST.mei.face, shirt: 'var(--coral)' }} /></g>
+    <g transform="translate(232 102) scale(2.75)"><Bust face={{ ...CAST.kai.face, shirt: 'var(--sun)' }} /></g>
     <path className="edge" fill={PAPER} d="M0 224c65-14 130 10 195 4s130-14 195 0v12H0z" />
     <g fontSize="16" fontWeight="700" fill={INK}>
       <path fill={PAPER} d="M34 36h132a15 15 0 0 1 15 15v14a15 15 0 0 1-15 15h-50l-12 14-3-14H34a15 15 0 0 1-15-15V51a15 15 0 0 1 15-15z" />
       <text x="100" y="64" textAnchor="middle">今天想去哪裡？</text>
-      <path fill={SUN} d="M254 52h98a15 15 0 0 1 15 15v12a15 15 0 0 1-15 15h-42l-10 13-4-13h-42a15 15 0 0 1-15-15V67a15 15 0 0 1 15-15z" />
+      <path fill="var(--sun)" d="M254 52h98a15 15 0 0 1 15 15v12a15 15 0 0 1-15 15h-42l-10 13-4-13h-42a15 15 0 0 1-15-15V67a15 15 0 0 1 15-15z" />
       <text x="303" y="79" textAnchor="middle">去看海吧！</text>
     </g>
   </svg>;

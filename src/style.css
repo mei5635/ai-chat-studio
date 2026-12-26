@@ -115,6 +115,8 @@ p, .person-card small, .message-bubble, .preview-msg span { text-wrap: pretty; }
 .searchbox:focus-within { outline: 3px solid var(--brand); }
 
 /* ---------- 首頁 ---------- */
+/* 首頁用同一組顏色的淡色版，其他頁維持原色 */
+.home-page { --pink: #ffd8e2; --sun: #ffe682; --sky: #c3ebf4; --lilac: #e7dcf9; --coral: #ff9f9b; --sea: #7dcad7; --sea-deep: #3d9fa8; }
 .welcome { margin: 0 calc(var(--gutter) * -1); position: relative; overflow: hidden; background: var(--pink); }
 .welcome-text { position: relative; padding: 28px var(--gutter) 20px; }
 .welcome h1 { font-size: 32px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
