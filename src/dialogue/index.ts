@@ -3,7 +3,7 @@
 // replyTo：依使用者剛說的話、前文與角色個性回一則訊息。
 // 之後若要接真正的 AI，保留這兩個函式的輸入輸出，換掉內部實作即可。
 import { topics, type Topic } from './topics';
-import { callbacks, closers, echoes, follows, formal, formalFollow, formalOpeners, formalReactions, general, intents, kindLines, openers, reactions, styleLines, styleSays, traits, twistReactions, type Intent } from './material';
+import { callbacks, closers, echoes, follows, formal, formalFollow, formalOpeners, formalReactions, general, intents, kindLines, openers, reactions, styleLines, styleSays, traits, twistReactions, type Intent } from './library';
 
 export type Speaker = { id: string; name: string; bio: string };
 export type Line = { sender: string; text: string; time: string };
@@ -37,13 +37,16 @@ function findTopics(text: string): Topic[] {
 const daily = topics[topics.length - 1];
 
 const cast = /(兩|二|三|四|五|幾|一)(位|個|群|對)|情侶|夫妻|閨蜜|室友們|一家人|兄弟|姊妹|姐妹|同事們|好友們/;
+/** 「地點，人物＋發生的事」（情境骰子的格式）裡發生的那件事；不是這種格式就回傳空字串。 */
+function eventOf(prompt: string): string {
+  return prompt.match(/[，,][^，,。]{2,}?((?:發現|收到|撿到|找到|突然|必須|不小心|接到|打賭|決定|被|同時夢|為了|遇到|答應|抽到).{3,20}?)(?=[，。！？,.!?\n]|$)/)?.[1] ?? '';
+}
 function subjectOf(prompt: string, topic: Topic): string {
   const first = prompt.trim().split(/[，。！？,.!?\n；;、]/).find(s => s.trim()) ?? '';
   let s = first.trim();
-  // 「地點，人物＋發生的事」（情境骰子的格式）：聊的是發生的那件事。
-  const event = prompt.match(/[，,][^，,。]{2,}?((?:發現|收到|撿到|找到|突然|必須|不小心|接到|打賭|決定|被|同時夢|為了).{3,20}?)(?=[，。！？,.!?\n]|$)/);
-  if (event) s = event[1];
-  else  if (cast.test(s)) {
+  const event = eventOf(prompt);
+  if (event) s = event;
+  else if (cast.test(s)) {
     // 「兩位好友在深夜討論旅行計畫」是場景描述，只取真正在聊的事。
     const m = s.match(/(?:討論|聊到|聊著|聊|談論|談|商量|爭論|計畫|規劃|準備)(.{2,})$/);
     s = m ? m[1].replace(/^(一下|關於|著|要(?!不))/, '') : topic.label;
@@ -99,7 +102,8 @@ const recentExchanges: string[] = []; // 這次開啟期間用過的段落，下
 
 export function generateConversation(o: GenerateOptions): Line[] {
   const text = o.prompt.trim();
-  const found = findTopics(text);
+  // 有寫到發生什麼事時，以那件事的主題為主，地點和人物的主題為輔。
+  const found = [...new Set([...findTopics(eventOf(text)), ...findTopics(text)])].slice(0, 2);
   // 沒填情境時，用對話類型推一個合理的方向。
   const fallback: Record<string, string> = { 情侶: 'love', 家庭: 'home', 同事: 'work' };
   const main = found[0] ?? (text ? daily : topics.find(t => t.id === fallback[o.kind]) ?? daily);
