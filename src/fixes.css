@@ -1,0 +1,15 @@
+/* 輸入列固定在訊息區下方，不跟著訊息捲動 */
+.chat-main{display:flex;flex-direction:column;min-width:0;height:min(63vh,600px);min-height:400px}
+.chat-main .chat-area{flex:1;height:auto;min-height:0}
+.chat-main .composer{flex:none}
+.chat-area .message-bubble{color:var(--received-text,inherit)}
+.chat-area .mine .message-bubble{color:var(--sent-text,inherit)}
+.chat-area .typing-bubble{background:var(--received,#fff)}
+/* 最後一列的選單往上開，不被底部導覽蓋住 */
+.project-list .project-row:last-child .row-popover{top:auto;bottom:calc(100% - 18px)}
+/* 照片背景上的名稱與時間加淺色底，深淺照片都看得清楚 */
+.chat-area[data-photo=true] :is(.sender-name,.message-time,.status-line span,.typing-row small,.day-divider span){background:#ffffffc4;color:#222;opacity:1;border-radius:6px;padding:1px 5px}
+.chat-area[data-photo=true] .sender-name{width:fit-content}
+.theme-draft-note{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:12px}
+.theme-draft-note button{border:0;background:transparent;text-decoration:underline;padding:6px}
+@media(max-width:720px){.chat-main{height:calc(100dvh - 194px);min-height:350px}}
