@@ -141,3 +141,15 @@ export function StatusIcons() {
     <path d="M22 12l-6.5-7.500a10 10 0 0 1 13 0z" /><rect x="32" y="2" width="11" height="9" rx="2" /><rect x="44" y="5" width="2" height="3" />
   </svg>;
 }
+
+/** 品牌標誌：兩個微笑的對話框，和 public/ 裡的 App 圖示同一個圖案。 */
+export function Logo() {
+  return <svg viewBox="92 98 332 332" aria-hidden="true" fill="none" strokeLinecap="round">
+    <path fill={BRAND} d="M176 104h112a80 80 0 0 1 80 80v40a80 80 0 0 1-80 80H188l-74 54q-18 12-18-8V184a80 80 0 0 1 80-80z" />
+    <g fill={PAPER}><circle cx="191.5" cy="190.5" r="12.5" /><circle cx="256.5" cy="190.5" r="12.5" /></g>
+    <path stroke={PAPER} strokeWidth="12.5" d="M202.750 218c11.250 15 31.250 15 42.500 0" />
+    <path fill={SUN} stroke={PAPER} strokeWidth="20" paintOrder="stroke" d="M292 236h64a64 64 0 0 1 64 64v116q0 16-14 8l-52-32h-62a64 64 0 0 1-64-64v-28a64 64 0 0 1 64-64z" />
+    <g fill={INK}><circle cx="298" cy="308" r="10" /><circle cx="350" cy="308" r="10" /></g>
+    <path stroke={INK} strokeWidth="10" d="M307 330c9 12 25 12 34 0" />
+  </svg>;
+}
