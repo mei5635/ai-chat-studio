@@ -82,11 +82,18 @@ const styleEmoji: Record<string, string> = { 自然: '😊🙂👍☺️', 搞�
 const notQuestion = /重點是|不知道|不確定|^想什麼|^問那|裝作|^說/;
 const splitEmoji = (s: string) => [...new Intl.Segmenter('zh', { granularity: 'grapheme' }).segment(s)].map(x => x.segment);
 const question = /(嗎|呢|什麼|幾點|哪[一間家裡個邊種張次首段天]?|誰|怎樣|多少|多久|多辣|幾號|幾次|為什麼|怎麼[說算回辦想]|好不好|要不要|是不是|有沒有|可以嗎|會怎樣)$|^(你知道|你猜|是誰|怎麼).{0,6}$|^這個群組誰|^你是.*還是|^白色跟|^如果.*(哪種|什麼)$/;
+// 沒有逗號的短句裡出現疑問詞，也當成問句；「什麼都」「不知道哪」這類陳述句除外。
+const shortQuestion = /為什麼|怎麼|什麼|哪[裡一個幾間天種張]|誰|幾|多[久少遠重大]|還是.+[我你的]$/;
+const statement = /[都就]|不知|不用|沒有?什麼|沒有人|記得|想知道|我?懂|好幾|幾乎|忘|不(准|要|能|想|敢|太)|怎麼(還|這麼|到現在)|^(我|對|因為|有|看|聽|想|考|像|多走)(?!們|可以|要|房間|媽|煮)|[，、]/;
+/** 轉述或陳述裡帶到疑問詞，例如「老師問我想做什麼」「要看你想找誰」。 */
+const reported = /(問(我|大家|我們)|教我|不用解釋|忘記|還[剩有]幾天|要看你|^你先說|你看看|先跟我說|好像[都在]|我想看看|我會先看|先定義|決定誰|不要問我).*[^嗎呢]$/;
+const isQuestion = (s: string) => !notQuestion.test(s) && !reported.test(s) && (question.test(s) || (s.length <= 14 && shortQuestion.test(s) && !statement.test(s)));
+const formalQuestion = /請問|是否|應如何|(嗎|如何|什麼|為何|多大|哪個環節|哪一個|哪一段最難理解|由誰負責|可參考|如何處理)$|由誰做/;
 function polish(raw: string, style: string, topic: Topic, emoji: boolean, traitIds: string[] = []): string {
   let s = raw.trim();
-  if (style === '正式') { if (!/[。？！?…]$/.test(s)) s += /(嗎|方便|是什麼|哪個環節|哪一個|如何處理|多大|可參考|為何|進度|通知)$/.test(s) && /請問|是否|想先|如何|哪/.test(s) ? '？' : '。'; }
+  if (style === '正式') { if (!/[。？！?…]$/.test(s)) s += formalQuestion.test(s) ? '？' : '。'; }
   else if (!/[。？！?…～]$/.test(s)) {
-    if (question.test(s) && !notQuestion.test(s)) s += '？';
+    if (isQuestion(s)) s += '？';
     else if (traitIds.includes('lively') && Math.random() < .5) s += pick(['！', '～']);
     else if (style === '戲劇化' && Math.random() < .35) s += pick(['……', '！']);
     else if (style === '曖昧' && Math.random() < .2) s += '～';
@@ -169,8 +176,13 @@ export function generateConversation(o: GenerateOptions): Line[] {
       roles[t.role] = free().sort((a, b) => (weight(a) + (first && a === last ? 99 : 0)) - (weight(b) + (first && b === last ? 99 : 0)))[0];
     }
     const local: Slots = { ...slots, A: nameOf(roles.A), B: nameOf(roles.B), C: nameOf(roles.C) };
-    const raw = e.turns.map(t => ({ sender: roles[t.role], text: fill(t.text, local) }));
-    if (raw.some(r => used.has(normalize(r.text)))) continue;
+    // 有些接話有好幾種說法，撞到前面說過的就換一種；真的換不掉才放棄這一小段。
+    let raw: { sender: string; text: string }[] = [], clash = true;
+    for (let i = 0; i < 6 && clash; i++) {
+      raw = e.turns.map(t => ({ sender: roles[t.role], text: fill(t.text, local) }));
+      clash = raw.some(r => used.has(normalize(r.text)));
+    }
+    if (clash) continue;
     clock.pause();
     for (const r of raw) {
       used.add(normalize(r.text));
@@ -267,7 +279,7 @@ export function replyTo(o: ReplyOptions): string {
         if (parts.length < 2 || Math.random() < .35) parts.push(fresh(direct && Math.random() < .7 ? direct.ask : follows));
       } else if (intent !== 'bye' && r < .8) parts.push(fresh(intent === 'agree' && topic !== daily && r < .45 ? topic.ask : styleSays[style] ?? styleSays.自然));
     }
-    best = parts.filter((x, i) => x && parts.indexOf(x) === i).map((x, i, a) => i < a.length - 1 && !/[。？！…]$/.test(x) ? `${x}${isFormal || /？$/.test(a[i + 1]) ? '。' : '，'}` : x).join('');
+    best = parts.filter((x, i) => x && parts.indexOf(x) === i).map((x, i, a) => i < a.length - 1 && !/[。？！…]$/.test(x) ? `${x}${(isFormal ? formalQuestion.test(x) : isQuestion(x)) ? '？' : isFormal || /？$/.test(a[i + 1]) ? '。' : '，'}` : x).join('');
     if (!seen.has(normalize(best))) break;
   }
   return polish(best, style, topic, o.emoji, mine.map(t => t.id));
