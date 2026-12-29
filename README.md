@@ -1,4 +1,4 @@
-# AI Chat Studio
+# 泡泡對話（AI Chat Studio）
 
 繁體中文聊天創作工作室，使用 React、TypeScript 與 Vite。AI 對話目前採用本機 Mock Provider，資料透過封裝的 `localStorage` repository 保存，沒有 API 金鑰需求。
 
