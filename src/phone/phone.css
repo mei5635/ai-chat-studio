@@ -1,0 +1,111 @@
+/* 手機畫面：開場的鎖定畫面和首頁的主畫面。手機上占滿螢幕，電腦上放進手機外框。 */
+.app-shell.at-home { padding-bottom: 0; }
+.at-home .main-content { max-width: none; padding: 0; }
+.phone-home { position: relative; height: 100dvh; overflow: hidden; background: #c3ebf4; }
+.phone-screen { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.phone-screen > *, .lock-screen > * { position: relative; }
+
+/* ---------- 桌布 ---------- */
+.phone-screen > .wallpaper, .lock-screen > .wallpaper { position: absolute; inset: 0; overflow: hidden; background: var(--wp-sky); }
+.wallpaper { --wp-sky: #c3ebf4; --wp-sun: #ffe682; --wp-1: #9bd8e2; --wp-2: #7dcad7; --wp-3: #5fb6c1; }
+.wallpaper[data-part=morning] { --wp-sky: #ffe0e8; }
+.wallpaper[data-part=dusk] { --wp-sky: #ffdcc4; --wp-sun: #ff9f9b; }
+.wallpaper[data-part=night] { --wp-sky: #e7dcf9; --wp-1: #a9c3e6; --wp-2: #8aaedb; --wp-3: #6f97c9; }
+/* 夜裡的鎖定畫面用深色，解鎖後的主畫面維持淡色 */
+.wallpaper.big[data-part=night] { --wp-sky: #2c3f63; --wp-1: #3f6590; --wp-2: #335680; --wp-3: #29486e; }
+.wp-sea { position: absolute; left: 0; bottom: 0; width: 100%; height: 250px; }
+.wallpaper.big .wp-sea { height: max(300px, 42%); }
+.wp-stars { position: absolute; inset: 0; width: 100%; height: 70%; color: #fff; }
+.wp-sun { fill: var(--wp-sun); }
+.wp-cloud { fill: #fff; }
+.wallpaper[data-part=night] .wp-cloud { display: none; }
+.wp-sea1 { fill: var(--wp-1); } .wp-sea2 { fill: var(--wp-2); } .wp-sea3 { fill: var(--wp-3); }
+.wp-whale { fill: #ff9f9b; animation: whale 5s ease-in-out infinite alternate; }
+@keyframes whale { to { transform: translateY(9px); } }
+
+/* ---------- 狀態列 ---------- */
+.phone-status { height: 36px; padding: 6px 22px 0; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; font-size: 15px; }
+
+/* ---------- 鎖定畫面 ---------- */
+.lock-screen { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; transition: transform .34s ease-in; }
+.lock-screen.dragging { transition: none; }
+.lock-screen.leaving { transform: translateY(-101%); }
+.lock-screen[data-part=night] { color: #fff; }
+.lock-clock { padding-top: clamp(4px, 3vh, 30px); flex-shrink: 0; text-align: center; }
+.lock-clock span, .lock-clock time { display: block; }
+.lock-clock span { font-size: 18px; font-weight: 700; }
+.lock-clock time { font-size: clamp(76px, 25vw, 98px); font-weight: 700; line-height: 1.08; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.lock-notices { flex: 1; min-height: 0; margin-top: clamp(10px, 3vh, 28px); padding: 0 12px; overflow: hidden; }
+.lock-notice { width: 100%; min-height: 68px; margin-bottom: 8px; padding: 11px 14px 11px 12px; display: flex; align-items: center; gap: 12px; border-radius: 22px; background: #fff; color: var(--ink); text-align: left; animation: notice .42s cubic-bezier(.2,.9,.3,1); }
+@keyframes notice { from { margin-top: -76px; opacity: 0; transform: scale(.92); } }
+.lock-face, .lock-app { position: relative; width: 44px; height: 44px; flex-shrink: 0; }
+.lock-face .avatar { font-size: 18px; }
+.lock-face i { position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; overflow: hidden; border: 2px solid #fff; border-radius: 7px; }
+.lock-app { overflow: hidden; border-radius: 12px; }
+.lock-face i svg, .lock-app svg { display: block; width: 100%; height: 100%; }
+.lock-words { flex: 1; min-width: 0; }
+.lock-words strong { display: block; font-size: 15px; line-height: 1.35; }
+.lock-words span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 15px; line-height: 1.4; }
+.lock-notice small { align-self: flex-start; font-size: 13px; color: var(--ink-2); }
+.lock-open { min-height: 52px; margin: 0 auto calc(14px + env(safe-area-inset-bottom)); padding: 0 22px 0 16px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; border-radius: 26px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 700; }
+.lock-open svg { animation: hint 1s ease-in-out infinite alternate; }
+@keyframes hint { from { transform: translateY(3px); } to { transform: translateY(-3px); } }
+
+/* ---------- 主畫面 ---------- */
+.phone-pager { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.phone-pager::-webkit-scrollbar { display: none; }
+.phone-page { width: 100%; padding: 10px 18px 6px; flex: none; overflow-y: auto; scroll-snap-align: start; scroll-snap-stop: always; scrollbar-width: none; }
+.widgets { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.widget { min-width: 0; overflow: hidden; border-radius: 24px; background: #fff; text-align: left; }
+.widget small { font-size: 13px; color: var(--ink-2); }
+.widget-daily, .widget-feed { height: clamp(146px, 23vh, 176px); padding: 14px; display: flex; flex-direction: column; }
+.widget-daily strong, .widget-daily small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.widget-daily strong { margin-top: auto; font-size: 16px; line-height: 1.35; }
+.widget-date { font-size: 13px; font-weight: 700; color: var(--brand); }
+.widget-face { width: 58px; height: 58px; margin-top: 8px; flex-shrink: 0; font-size: 24px; }
+.widget-face.small { width: 38px; height: 38px; margin: 0; font-size: 16px; }
+.widget-cards { height: 58px; margin: 10px 0 0 4px; display: flex; }
+.widget-cards i { width: 36px; height: 50px; border: 3px solid #fff; border-radius: 9px; background: var(--brand); transform: rotate(-9deg); }
+.widget-cards i:nth-child(2) { margin-left: -10px; background: #ffdb4d; transform: translateY(-3px); }
+.widget-cards i:nth-child(3) { margin-left: -10px; background: #ff9f9b; transform: rotate(9deg); }
+.widget-who { display: flex; align-items: center; gap: 9px; line-height: 1.3; }
+.widget-who > span:last-child { min-width: 0; }
+.widget-who b, .widget-who small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.widget-who b { font-size: 15px; }
+.widget-post { margin-top: 10px; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; font-size: 14px; line-height: 1.45; }
+
+.app-grid, .phone-dock { display: grid; grid-template-columns: repeat(4, 1fr); }
+.app-grid { margin-top: clamp(14px, 3vh, 26px); row-gap: clamp(10px, 2.2vh, 20px); }
+.app-icon { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--ink); }
+.app-tile { width: 60px; height: 60px; overflow: hidden; border-radius: 16px; transition: transform .12s; }
+.app-tile svg { display: block; width: 100%; height: 100%; }
+.app-icon:active .app-tile { transform: scale(.9); }
+.app-name { font-size: 13px; line-height: 1.35; white-space: nowrap; }
+.app-icon em { position: absolute; top: -6px; left: calc(50% + 18px); min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--danger); color: #fff; font-size: 13px; font-style: normal; font-weight: 700; line-height: 22px; text-align: center; }
+.phone-dots { height: 32px; flex-shrink: 0; display: flex; justify-content: center; }
+.phone-dots button { width: 44px; height: 32px; display: grid; place-items: center; }
+.phone-dots i { width: 8px; height: 8px; border-radius: 4px; background: #fff; }
+.phone-dots .on i { width: 20px; background: var(--ink); }
+.phone-dock { margin: 0 12px calc(12px + env(safe-area-inset-bottom)); padding: 12px 6px 9px; flex-shrink: 0; border-radius: 28px; background: #fff; }
+
+.widget-hero { width: 100%; display: block; }
+.widget-hero .hero-art { height: 124px; min-height: 0; border-radius: 0; }
+.widget-hero .hero-art .edge { display: none; }
+.widget-hero > span { padding: 12px 16px 14px; display: block; }
+.widget-hero strong { display: block; font-size: 17px; }
+.widget-hero small { display: flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 700; color: var(--brand); }
+.widget-recent { margin-top: 14px; padding: 6px 12px 12px; overflow: visible; }
+.widget-head { padding: 0 4px; display: flex; align-items: center; justify-content: space-between; }
+.widget-head h2 { font-size: 18px; }
+
+/* 從主畫面加入的 App 已經有真的狀態列，不用再畫一條 */
+@media (display-mode: standalone) and (max-width: 720px) { .phone-status { visibility: hidden; height: 12px; } }
+
+@media (min-width: 721px) {
+  .app-shell.at-home { display: grid; place-items: center; background: #dff3f7; }
+  .phone-home { width: 410px; height: min(94dvh, 860px); border: 10px solid var(--ink); border-radius: 52px; }
+  .phone-screen, .lock-screen { border-radius: 42px; overflow: hidden; }
+}
+
+/* 矮螢幕只放得下三則，點開一則後下一則會補上 */
+@media (max-height: 620px) { .lock-notice:nth-child(n+4) { display: none; } }

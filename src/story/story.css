@@ -1,0 +1,76 @@
+/* 劇情分岔與好感度。色票沿用 style.css。 */
+.story-bar{height:48px;padding:0 8px 0 12px;display:flex;align-items:center;gap:8px;background:var(--paper)}
+.bond-chips{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.bond-chips::-webkit-scrollbar{display:none}
+.bond-chip{position:relative;flex-shrink:0;height:36px;padding:0 12px 0 4px;display:flex;align-items:center;gap:5px;border-radius:18px;background:var(--mist);font-size:14px}
+.bond-chip::after{content:'';position:absolute;inset:-4px 0}
+.bond-chip svg.lucide-heart,.bond-panel b svg{color:var(--coral)}
+.bond-chip small{font-size:13px;color:var(--ink-2)}
+.bond-face{width:28px;height:28px;flex-shrink:0}
+.bond-chip i{position:absolute;inset:0;display:grid;place-items:center;border-radius:18px;background:var(--pink);font-style:normal;font-size:16px;font-weight:700;animation:bond-pop .25s ease-out}
+.bond-chip i.down{background:var(--sky)}
+@keyframes bond-pop{from{transform:scale(.7)}}
+.story-open{position:relative;flex-shrink:0;height:36px;padding:0 14px;display:flex;align-items:center;gap:6px;border-radius:18px;background:var(--brand-soft);font-size:14px;font-weight:700;white-space:nowrap}
+.story-open::after{content:'';position:absolute;inset:-4px 0}
+.story-open.whisper{max-width:62%;background:var(--pink)}
+
+.story-choices{padding:10px 12px 2px;flex:none;display:grid;gap:6px;background:var(--paper);color:var(--ink)}
+.story-choices-title{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2)}
+.story-choice{width:100%;min-height:44px;padding:8px 12px;display:flex;align-items:center;gap:10px;border-radius:var(--r-m);background:var(--mist);font-size:15px;line-height:1.4;text-align:left}
+.story-choice em,.story-list em{flex-shrink:0;padding:2px 8px;border-radius:10px;background:var(--mist-2);font-style:normal;font-size:12px;font-weight:700}
+em[data-tone=溫柔]{background:var(--pink)}em[data-tone=行動]{background:var(--sun)}em[data-tone=坦白]{background:var(--sky)}em[data-tone=玩笑]{background:var(--lilac)}em[data-tone=冷靜]{background:var(--brand-soft)}
+.story-choice.locked{color:var(--ink-2);background:transparent;outline:2px dashed var(--mist-2);outline-offset:-2px}
+.story-nudge{padding-bottom:6px;grid-template-columns:1fr auto auto;align-items:center;font-size:15px}
+.story-nudge button{min-height:44px;padding:0 14px;border-radius:var(--r-m);background:var(--mist);font-size:14px;font-weight:700}
+.story-nudge button:first-of-type{background:var(--brand);color:var(--paper)}
+
+.fork-row{margin:-8px 0 12px;display:flex;justify-content:flex-end}
+.fork-row button{min-height:36px;padding:0 4px;display:flex;align-items:center;gap:4px;font-size:12px}
+.chat-area[data-photo=true] .fork-row button{padding:0 10px;border-radius:10px;background:var(--paper);color:var(--ink)}
+
+.ending-card{max-width:320px;margin:18px auto;text-align:center}
+.ending-body{padding:18px 20px;display:grid;justify-items:center;gap:4px;border-radius:var(--r-l);background:var(--brand-soft);color:var(--ink)}
+.ending-card.secret .ending-body{background:var(--pink)}
+.ending-body small{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700}
+.ending-body strong{font-size:20px;line-height:1.35;text-wrap:balance}
+.ending-body span{font-size:14px;line-height:1.6;text-wrap:pretty}
+
+.story-sheet h3{margin:22px 0 10px;display:flex;align-items:baseline;justify-content:space-between;font-size:17px}
+.story-sheet h3 small{font-size:14px;font-weight:400;color:var(--ink-2)}
+.story-people{margin-bottom:12px;display:flex;gap:8px;overflow-x:auto}
+.story-people button{flex-shrink:0;min-height:44px;padding:0 14px 0 8px;display:flex;align-items:center;gap:8px;border-radius:22px;background:var(--mist);font-size:15px}
+.story-people button.chosen{background:var(--ink);color:var(--paper);font-weight:700}
+.bond-panel{padding:16px;border-radius:var(--r-l);background:var(--mist)}
+.bond-panel-head{display:flex;align-items:center;gap:12px}
+.bond-panel-face{width:52px;height:52px;flex-shrink:0}
+.bond-panel-head strong,.bond-panel-head small{display:block}
+.bond-panel-head strong{font-size:17px}
+.bond-panel-head small{font-size:14px;color:var(--ink-2)}
+.bond-panel-head b{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:26px}
+.bond-meter{position:relative;height:14px;margin:14px 0 10px;border-radius:7px;background:var(--mist-2)}
+.bond-meter i{display:block;height:100%;border-radius:7px;background:var(--coral);transition:width .3s}
+.bond-meter u{position:absolute;top:3px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--ink-2)}
+.bond-meter u.reached{background:var(--paper)}
+.bond-panel p,.rewind-note{font-size:14px;color:var(--ink-2)}
+.story-current{margin-top:12px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:var(--r-m);background:var(--sun);font-size:15px}
+.story-current button{flex-shrink:0;min-height:44px;padding:0 14px;border-radius:12px;background:var(--paper);font-size:14px;font-weight:700}
+.story-filter{margin-bottom:10px;display:flex;gap:6px}
+.story-filter button{flex:1;min-height:44px;border-radius:22px;background:var(--mist);font-size:14px;white-space:nowrap}
+.story-filter button.chosen{background:var(--ink);color:var(--paper);font-weight:700}
+.story-list{display:grid;gap:8px}
+.story-list>*{width:100%;min-height:64px;padding:10px 14px 10px 10px;display:flex;align-items:center;gap:12px;border-radius:var(--r-m);background:var(--mist);text-align:left}
+.story-list>*>span:nth-child(2){flex:1;min-width:0}
+.story-list strong,.story-list small{display:block}
+.story-list strong{font-size:16px;line-height:1.4}
+.story-list small{font-size:14px;line-height:1.4;color:var(--ink-2)}
+.story-list em.full{background:var(--sun)}
+.story-list button:disabled,.story-random:disabled{opacity:.5;cursor:not-allowed}
+.story-icon{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:var(--paper);font-size:22px}
+.story-icon.secret{background:var(--pink)}
+.story-list .locked{background:transparent;outline:2px dashed var(--mist-2);outline-offset:-2px}
+.story-sheet .story-random{margin:0 0 10px}
+.story-sheet .rewind-keep{margin:14px 0}
+
+/* 聊天室多了 48px 的好感度列，訊息區要讓出高度 */
+@media(max-width:720px){.chat-page .chat-main{height:calc(100dvh - 60px - 48px - var(--nav-h) - env(safe-area-inset-bottom));min-height:320px}}
+@media(min-width:721px){.chat-page .chat-main{height:calc(100dvh - 68px - 12px - 60px - 48px - var(--nav-h) - 24px)}.story-bar{padding:0 12px 8px 20px;background:var(--mist)}.story-choices{background:var(--mist)}.story-choice,.story-nudge button{background:var(--paper)}.bond-chip{background:var(--paper)}}

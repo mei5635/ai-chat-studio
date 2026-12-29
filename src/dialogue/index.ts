@@ -6,7 +6,7 @@ import { topics, type Topic } from './topics';
 import { callbacks, closers, echoes, follows, formal, formalFollow, formalOpeners, formalReactions, general, intents, kindLines, openers, reactions, styleLines, styleSays, traits, twistReactions, type Intent } from './library';
 
 export type Speaker = { id: string; name: string; bio: string };
-export type Line = { sender: string; text: string; time: string };
+export type Line = { sender: string; text: string; time: string; /** 一小段對話的第一句；照片、紅包等訊息只會插在這種句子之前 */ beat?: boolean };
 export type Past = { sender: string; text: string };
 type Turn = { role: string; text: string };
 type Exchange = { phase: number; turns: Turn[]; trait?: string };
@@ -184,10 +184,10 @@ export function generateConversation(o: GenerateOptions): Line[] {
     }
     if (clash) continue;
     clock.pause();
-    for (const r of raw) {
+    for (const [n, r] of raw.entries()) {
       used.add(normalize(r.text));
       spoken.set(r.sender, (spoken.get(r.sender) ?? 0) + 1);
-      out.push({ sender: r.sender, text: polish(r.text, style, main, o.emoji, (traitMap.get(r.sender) ?? []).map(t => t.id)), time: clock.tick() });
+      out.push({ sender: r.sender, text: polish(r.text, style, main, o.emoji, (traitMap.get(r.sender) ?? []).map(t => t.id)), time: clock.tick(), ...(n ? {} : { beat: true }) });
       last = r.sender;
     }
     // 正式風格也讓角色個性露一次臉。

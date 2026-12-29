@@ -1,4 +1,5 @@
 import { toPng } from 'html-to-image';
+import { loadArt } from './rich/artStore';
 import { isPhotoWall, type ThemeColors } from './theme';
 
 export const LONG_IMAGE = '長圖';
@@ -65,11 +66,16 @@ function makeRow(row: HTMLElement) {
 
 /** 把聊天室排成圖片。固定比例會依長度分成一或多張，長圖則只有一張。 */
 export async function renderChatImages(source: HTMLElement, theme: ThemeColors, ratio: string, showStatus: boolean) {
+  if (source.querySelector('.scene-waiting')) {
+    // 插圖還在下載就先等它，畫面更新後再截圖
+    await loadArt();
+    await new Promise(done => setTimeout(done, 100));
+  }
   const host = document.createElement('div');
   host.style.cssText = 'position:fixed;left:-10000px;top:0;pointer-events:none';
   document.body.append(host);
   try {
-    const rows = [...source.querySelectorAll<HTMLElement>(':scope > :not(.status-line, .typing-row)')];
+    const rows = [...source.querySelectorAll<HTMLElement>(':scope > :not(.status-line, .typing-row, .fork-row)')];
     const status = showStatus ? source.querySelector<HTMLElement>(':scope > .status-line') : null;
 
     const full = makePage(source, theme, status);

@@ -1,5 +1,8 @@
 // 情境骰子與劇情轉折的素材庫。要加新點子，直接在陣列裡補一筆即可。
 
+import { mostEvents, mostPlaces } from './storyIdeasMost';
+import { moreEvents, morePlaces } from './storyIdeasMore';
+
 export type DiceKey = 'place' | 'relation' | 'event';
 export type StoryRoll = Record<DiceKey, number>;
 type Relation = { text: string; kind: string; people: number };
@@ -15,6 +18,8 @@ const places: string[] = [
   '停在路邊的露營車裡', '即將拆除的老戲院', '遊輪的甲板上', '寵物美容店的等候區', '考場外面的走廊', '廢棄的遊樂園', '迷霧森林的入口', '沒有人的游泳池',
   '社區的頂樓菜園', '異國的青年旅館', '半夜的急診室外面', '一間只開一天的餐廳', '燈塔下面的小屋', '搖晃的渡輪上', '辦公室的茶水間', '老家的閣樓',
   '元宵節的燈會', '二手市集的角落', '剛領完獎的後台', '畫室的窗邊', '導航找不到的小村莊', '太空站的觀景窗前', '古代王城的客棧', '末日後的地下避難所',
+  ...morePlaces,
+  ...mostPlaces,
 ];
 
 // kind 對應創作頁的「對話類型」，people 是建議的人物數量。
@@ -102,6 +107,8 @@ const events: string[] = [
   '打賭一個月不能用手機', '打賭誰先談戀愛就要請客', '決定一起參加歌唱比賽', '決定把房子改成民宿',
   '被誤會成偷走蛋糕的兇手', '被邀請去參加前任的婚禮', '被一隻鵝追了三條街', '為了搶演唱會門票三天沒睡',
   '遇到一間只賣回憶的二手店', '遇到從畫裡走出來的人', '答應幫對方照顧小孩一天', '抽到必須連續說好話一整天的任務',
+  ...moreEvents,
+  ...mostEvents,
 ];
 
 const pools = { place: places, relation: relations, event: events };
@@ -127,6 +134,15 @@ export function describeStory(roll: StoryRoll) {
     people: relation.people,
     prompt: `${places[roll.place]}，${relation.text}${events[roll.event]}`,
   };
+}
+
+/** 每日抽卡用：只抽地點和事件，避開最近抽過的。 */
+export function rollScene(past: { place: string; event: string }[]): { place: string; event: string } {
+  const fresh = (all: string[], used: string[]) => {
+    const pool = all.filter(x => !used.includes(x));
+    return pool[randomExcept(pool.length)];
+  };
+  return { place: fresh(places, past.map(x => x.place)), event: fresh(events, past.map(x => x.event)) };
 }
 
 type Twist = { text: string; reactions: string[] };

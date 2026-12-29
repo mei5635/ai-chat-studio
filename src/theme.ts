@@ -53,8 +53,8 @@ export function repairWall<T extends ThemeColors>(theme: T, fallbackWall: string
   return theme.wall.includes('blob:') ? { ...theme, wall: fallbackWall } : theme;
 }
 
-/** 把上傳的圖片縮小成可存進 localStorage 的 data URL。 */
-export async function photoToWall(file: File, maxSide = 1280): Promise<string> {
+/** 把圖片縮小成 JPEG data URL，並回傳縮小後的寬高。 */
+export async function shrinkImage(file: File, maxSide: number, quality: number) {
   const objectUrl = URL.createObjectURL(file);
   try {
     const img = new Image();
@@ -69,8 +69,13 @@ export async function photoToWall(file: File, maxSide = 1280): Promise<string> {
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    return `url("${canvas.toDataURL('image/jpeg', 0.82)}")`;
+    return { src: canvas.toDataURL('image/jpeg', quality), w: canvas.width, h: canvas.height };
   } finally {
     URL.revokeObjectURL(objectUrl);
   }
+}
+
+/** 把上傳的背景圖縮小成可存進 localStorage 的 data URL。 */
+export async function photoToWall(file: File, maxSide = 1280): Promise<string> {
+  return `url("${(await shrinkImage(file, maxSide, 0.82)).src}")`;
 }
