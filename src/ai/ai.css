@@ -1,0 +1,17 @@
+/* AI 模式：標題下的狀態按鈕與設定視窗。顏色沿用 style.css 的變數。 */
+.ai-chip{position:relative;max-width:100%;min-height:24px;padding:0 9px;display:inline-flex;align-items:center;gap:4px;border:0;border-radius:12px;background:var(--mist-2);color:var(--ink);font-size:12px;font-weight:700;white-space:nowrap}
+.ai-chip::after{content:'';position:absolute;inset:-6px -4px -14px}
+.ai-chip.on{background:var(--brand);color:var(--paper)}
+.ai-sheet p{margin:0 0 4px;font-size:15px}
+.ai-steps,.ai-privacy{margin:14px 0;padding-left:22px;font-size:15px;line-height:1.6}
+.ai-steps li+li{margin-top:8px}
+.ai-steps a{display:inline-flex;align-items:center;gap:4px;padding:6px 0;color:var(--brand);font-weight:700}
+.ai-privacy{margin:18px 0 0;padding-top:0;font-size:14px;color:var(--ink-2)}
+.ai-note{margin-top:14px;padding:12px 14px;border-radius:var(--r-s);font-size:15px;overflow-wrap:anywhere}
+.ai-note b{display:block}
+.ai-note.good{background:var(--brand-soft)}
+.ai-note.warn{background:var(--sun)}
+.ai-sheet form .full-btn{margin-top:12px}
+.ai-actions{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ai-actions button{min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:var(--r-m);background:var(--mist);font-size:15px;font-weight:700}
+.ai-actions button:disabled{opacity:.5}

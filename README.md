@@ -1,6 +1,6 @@
 # 泡泡對話（AI Chat Studio）
 
-繁體中文聊天創作工作室，使用 React、TypeScript 與 Vite。AI 對話目前採用本機 Mock Provider，資料透過封裝的 `localStorage` repository 保存，沒有 API 金鑰需求。
+繁體中文聊天創作工作室，使用 React、TypeScript 與 Vite。AI 對話預設使用本機內建台詞，不需要金鑰；使用者可在聊天室的「AI 模式」貼上自己的 Gemini 金鑰，由瀏覽器直接呼叫。資料與金鑰都只存在使用者裝置的 `localStorage`。
 
 ## 啟動
 
