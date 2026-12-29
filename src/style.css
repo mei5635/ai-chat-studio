@@ -54,7 +54,6 @@ p, .person-card small, .message-bubble, .preview-msg span { text-wrap: pretty; }
 .brand-icon { width: 40px; height: 40px; flex-shrink: 0; }
 .brand-icon svg { display: block; width: 100%; height: 100%; }
 .brand-green { color: var(--brand); }
-.brand small { display: block; margin-top: 3px; font-size: 12px; font-weight: 400; color: var(--ink-2); }
 .top-actions { display: flex; align-items: center; }
 .icon-button, .back-button { width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; color: var(--ink); }
 .main-content { max-width: 1040px; margin: 0 auto; padding: 0 var(--gutter) 32px; }
